@@ -22,4 +22,6 @@
 @media(min-width:992px) and (max-width:1279px){.mb-cover{padding:36px 28px 0}.mb-cover h2{font-size:36px!important}.mb-win{left:28px}}
 @media(min-width:768px) and (max-width:991px){.ssk-dash .mb-card{width:270px}.mb-list{padding:24px 20px 10px}}
 /* Kajabi only: its own white box around each text block goes */
-.ssk-dash .dashboard-text:has(.mb-demo),.ssk-dash .dashboard-text:has(.mb-list),.ssk-dash .dashboard-text:has(.ssk-help){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.ssk-dash .dashboard-text:has(.mb-demo),.ssk-dash .dashboard-text:has(.mb-list),.ssk-dash .dashboard-text:has(.ssk-help){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important}
+.ssk-dash .dashboard-text:has(.mb-list){margin-bottom:32px!important}.ssk-dash .mb-list{margin-bottom:0}
+.ssk-dash .mb-win img,.ssk-dash .mb-card img{height:auto}
