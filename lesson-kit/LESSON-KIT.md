@@ -29,18 +29,34 @@ A full example: the My Books course, in `~/Projects/my-books-course/lessons/` on
 
 Every lesson follows all of these.
 
-1. **One idea per sentence.** If a sentence has two ideas, make two sentences.
+1. **One idea at a time.** Keep sentences short, but let them connect the way people talk. "Drop it on this page, and My Books goes through it line by line" is good. Four choppy little sentences in a row is not.
 2. **Sixth-grade reading level or lower. Measure it.** Use the Flesch-Kincaid grade on the English words.
 3. **No jargon.** If you must use a hard word, explain it in one plain sentence the first time.
 4. **Every step has four parts:** what you do, what you type (a copy box), what you'll see (a real screenshot), and "You're done when…". Leave out the copy box when there's nothing to type. Leave out the picture only when there's no screen to show.
 5. **Say what's normal.** If it asks twice, takes a minute, or looks odd, say so, so nobody feels stuck.
 6. **Real screenshots only.** Crop to what matters. Add one red box where it helps. Write a one-line caption. No stock photos, drawings, mockups, or filler.
-7. **No AI-slop tells.** No "Let's dive in." No "game-changer." No hype. No lists of ten options. No empty intros. Every sentence earns its place.
-8. **Meg's voice.** Warm and plain, like a friend sitting next to you. Lead with hope. Never make her feel behind. No em dashes.
+7. **No AI-slop tells.** No "Let's dive in." No "game-changer." No hype. No lists of ten options. No empty intros. Read every line against the list in "Scan for AI writing" below, and fix what matches.
+8. **Meg's voice.** Warm and plain, like a friend sitting next to you. Lead with hope. Never make her feel behind. No em dashes. Before you write, read the live Caption lesson and `voice-dna.md` in the content engine.
 9. **End with the finale** and "love, Meg".
 10. **English and Spanish,** with the switch at the top. Copy-box words stay in English. The Spanish meaning goes right under the box. Screen labels stay in English, with the meaning in parentheses.
 11. **Match the product exactly.** Every button name and phrase is the one on the screen. If you can't check something, mark it `CHECK AFTER BUILD` in an HTML comment and tell Meg.
 12. **Don't fold steps shut.** People scroll past them. Only the FAQ folds.
+13. **Every headline says what it helps you do.** Someone who reads only the headlines should know where to go. "Split payouts into sales and fees" works. "The good part" doesn't.
+14. **Never talk down to her.** No "See? You can do this." No "Don't worry." No praise for tapping a button. She runs a business. Tell her what to do and what she'll see.
+
+## Scan for AI writing
+
+Read every line against this before you hand it over.
+
+- **Flat punctuation.** Short sentence, short sentence, short sentence. This is the easiest one to miss in a lesson. Join two with "and," "so," or "because." Put an aside in parentheses.
+- **Everything in threes.** Use two, or four, or the number there really is.
+- **"It's not X, it's Y"** and its cousins ("Y rather than X", "no X, no Y, just Z"). Say Y.
+- **Puffed-up words** like pivotal, crucial, seamless, powerful, ensure, highlight. Use the plain one.
+- **"Serves as" and "features."** Say "is" and "has."
+- **An "-ing" tail** that explains why something matters. Cut it.
+- **"Experts say."** Name who, or leave it out.
+- **Leftover chatbot lines** and empty brackets.
+- **Don't make things up** to sound personal. Only say Meg did something if she did.
 
 ## The pieces
 
