@@ -1,0 +1,95 @@
+<!-- NAPTIME ACADEMY LESSON TEMPLATE. Read LESSON-KIT.md first.
+     Copy this file. Swap every [bracket]. Delete the pieces you don't need. Delete these comments when you're done.
+     Swap COMMIT for the newest pushed commit of naptime-academy-assets (full 40 characters). Never use @main.
+     Kajabi strips <style> and <script> from a lesson, so use neither. The Copy button carries its own code. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thestartupmom/naptime-academy-assets@COMMIT/lesson-kit/na-kit.css">
+<!-- Keep BOTH the id and the class. Without the id, nothing is styled. -->
+<div id="na-root" class="na">
+<!-- The English / Spanish switch needs these two anchors, right here. -->
+<span id="na-en" class="na-anchor"></span><span id="na-es" class="na-anchor"></span>
+
+<!-- 1. BEFORE YOU BEGIN. One thing to have ready. One or two short sentences. -->
+<header class="na-before"><div class="wrap">
+<div class="na-en"><p><span class="na-before__tag">Before you begin</span><span>[One thing to have open or ready.]</span></p></div>
+<div class="na-es" lang="es"><p><span class="na-before__tag">Antes de empezar</span><span>[Lo mismo en espa&#241;ol.]</span></p></div>
+</div></header>
+
+<!-- 2. HERO. One short headline with ONE red <em>. One or two sentences under it. -->
+<section class="hero"><div class="wrap">
+<nav class="na-lang" aria-label="Language"><a class="na-lang__en" href="#na-en"><span>English</span></a><i>/</i><a class="na-lang__es" href="#na-es"><span lang="es">Espa&#241;ol</span></a></nav>
+<div class="na-en"><div class="hero__grid">
+  <div>
+    <span class="eyebrow">[Course name] &middot; Lesson [1]</span>
+    <h1>[Short headline.] <em>[Red part.]</em></h1>
+    <p class="lead">[What they get from this lesson.]</p>
+    <span class="hand">[optional handwritten aside. one per lesson, at most.]</span>
+  </div>
+  <!-- At a glance: two or three short facts -->
+  <aside class="glance"><p class="glance__title">[Have these]</p><ul class="facts"><li>[Fact]</li><li>[Fact]</li><li>[Fact]</li></ul></aside>
+</div></div>
+<div class="na-es" lang="es"><!-- the same hero in Spanish --></div>
+</div></section>
+
+<!-- 3. STEPS. Switch each section between bg-cream and bg-white. -->
+<section class="bg-cream"><div class="wrap">
+<div class="na-en">
+  <div class="head"><span class="eyebrow">[Small label]</span><h2>[Section headline] <em>[red part.]</em></h2></div>
+
+  <!-- A STEP WITH A PICTURE. The left side stays put. The right side scrolls. On a phone it stacks. -->
+  <div class="na-step">
+    <div class="na-step__do">
+      <div class="na-step__h"><span class="na-step__n">1</span><h3>[Do one thing]</h3></div>
+      <p>[What you do. One idea per sentence.]</p>
+      <!-- COPY BOX. Only the words inside <pre> get copied. -->
+      <div class="codebox"><div class="codebox__bar"><span class="codebox__label">Say this to Claude</span><button class="copybtn" type="button" aria-live="polite" data-copy="Copy" data-done="Copied" onclick="var b=this,t=b.closest(&#x27;.codebox,li&#x27;).querySelector(&#x27;pre&#x27;).innerText.trim();function f(){b.textContent=b.getAttribute(&#x27;data-done&#x27;);b.classList.add(&#x27;copied&#x27;);setTimeout(function(){b.textContent=b.getAttribute(&#x27;data-copy&#x27;);b.classList.remove(&#x27;copied&#x27;);},1800);}function g(){var a=document.createElement(&#x27;textarea&#x27;);a.value=t;document.body.appendChild(a);a.select();try{document.execCommand(&#x27;copy&#x27;);f();}catch(e){}a.remove();}if(navigator.clipboard&amp;&amp;window.isSecureContext){navigator.clipboard.writeText(t).then(f,g);}else{g();}">Copy</button></div><pre>[exact words to paste]</pre></div>
+    </div>
+    <div class="na-step__see">
+      <!-- A REAL SCREENSHOT. WebP, cropped tight. width and height are the file's real size.
+           na-mark is the red box. Its numbers are percents of the picture. Delete it if you don't need one. -->
+      <figure class="na-shot"><div class="na-shot__frame"><img src="https://cdn.jsdelivr.net/gh/thestartupmom/naptime-academy-assets@COMMIT/[course-folder]/[picture].webp" width="1400" height="800" alt="[What the picture shows]" loading="lazy"><i class="na-mark" style="left:60%;top:40%;width:20%;height:12%"></i></div><figcaption>[One line about the picture.]</figcaption></figure>
+      <!-- NOTE. What's normal, or a quick fix. -->
+      <div class="note"><b>[Lead-in question?]</b> [What's normal, or what to do.]</div>
+      <!-- DONE CHECK. Every step ends with one. -->
+      <div class="na-done"><b>You're done when</b> [what they can see].</div>
+    </div>
+  </div>
+
+  <!-- A STEP WITH NO PICTURE: add na-step--plain and leave out na-step__see. -->
+  <div class="na-step na-step--plain"><div class="na-step__do">
+    <div class="na-step__h"><span class="na-step__n">2</span><h3>[Do the next thing]</h3></div>
+    <p>[What you do.]</p>
+    <div class="na-done"><b>You're done when</b> [what they can see].</div>
+  </div></div>
+</div>
+<div class="na-es" lang="es">
+  <!-- The same steps in Spanish. The words in <pre> stay in English.
+       Use data-copy="Copiar" data-done="Copiado" on the button. Put the meaning right under the box: -->
+  <p class="codebox__gloss">En espa&#241;ol: &#8220;[lo que significa]&#8221; P&#233;galo en ingl&#233;s, tal cual.</p>
+  <div class="na-done"><b>Terminaste cuando</b> [lo que se ve].</div>
+</div>
+</div></section>
+
+<!-- 4. TWO-COLUMN LIST. For "if you're not sure, answer this" or "what's normal." -->
+<section class="bg-white"><div class="wrap"><div class="na-en">
+  <div class="head"><span class="eyebrow">[Small label]</span><h2>[Headline] <em>[red.]</em></h2></div>
+  <ul class="na-rows"><li><div class="na-rows__q">[Question]</div><div class="na-rows__a">[Answer]</div></li></ul>
+</div><div class="na-es" lang="es"><!-- Spanish --></div></div></section>
+
+<!-- 5. CHEAT SHEET. Short phrases, each with its own Copy button. -->
+<section class="bg-cream"><div class="wrap"><div class="na-en">
+  <div class="head"><span class="eyebrow">Cheat sheet</span><h2>The words <em>to say.</em></h2></div>
+  <ul class="na-rows na-rows--say"><li><div><pre>[exact words]</pre><p>[What it does.]</p></div><button class="copybtn" type="button" aria-live="polite" data-copy="Copy" data-done="Copied" onclick="var b=this,t=b.closest(&#x27;.codebox,li&#x27;).querySelector(&#x27;pre&#x27;).innerText.trim();function f(){b.textContent=b.getAttribute(&#x27;data-done&#x27;);b.classList.add(&#x27;copied&#x27;);setTimeout(function(){b.textContent=b.getAttribute(&#x27;data-copy&#x27;);b.classList.remove(&#x27;copied&#x27;);},1800);}function g(){var a=document.createElement(&#x27;textarea&#x27;);a.value=t;document.body.appendChild(a);a.select();try{document.execCommand(&#x27;copy&#x27;);f();}catch(e){}a.remove();}if(navigator.clipboard&amp;&amp;window.isSecureContext){navigator.clipboard.writeText(t).then(f,g);}else{g();}">Copy</button></li></ul>
+</div><div class="na-es" lang="es"><!-- Spanish --></div></div></section>
+
+<!-- 6. FAQ. The only place things fold shut. Never fold a step. -->
+<section class="bg-white"><div class="wrap"><div class="na-en">
+  <div class="head"><span class="eyebrow">Common questions</span><h2>[Headline] <em>[red.]</em></h2></div>
+  <div class="na-faq"><details><summary>[Question?]</summary><div class="na-faq__a"><p>[Answer first. Then why.]</p></div></details></div>
+</div><div class="na-es" lang="es"><!-- Spanish --></div></div></section>
+
+<!-- 7. FINALE. A warm line, what's next, and the sign-off. -->
+<section class="finale"><div class="wrap">
+<div class="na-en"><div class="close__note"><h2>[You did it.] <em>[red.]</em></h2><p>[What's next.]</p><p class="close__sig">love, Meg</p></div></div>
+<div class="na-es" lang="es"><div class="close__note"><h2>[Espa&#241;ol]</h2><p>[Lo que sigue.]</p><p class="close__sig">con cari&#241;o, Meg</p></div></div>
+</div></section>
+</div>
