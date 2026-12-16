@@ -413,3 +413,6 @@ body #na-root .nexts h3{overflow-wrap:anywhere;}
   body #na-root .hero--long h1{font-size:clamp(36px,10cqi,56px);}
   body #na-root .ready--3{grid-template-columns:minmax(0,1fr);gap:16px;}
 }
+
+/* Kajabi leaves 30px above the lesson. The hero starts right under the line. */
+.post-body:has(#na-root){padding-top:0!important;}
