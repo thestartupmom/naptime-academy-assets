@@ -14,12 +14,12 @@
 /* ---------- 1. tokens and resets ---------- */
 #na-root{
   --red:#bd1b1b; --sage:#395848; --white:#fff; --cream:#f8f6ee; --wheat:#eee3ba;
-  --ink:#1e1e1e; --walnut:#4d3b2d; --muted:rgba(30,30,30,.76); --tan:#e3d6ac; --soft:#e7e3d9; --hairline:#000;
+  --ink:#1e1e1e; --walnut:#4d3b2d; --muted:rgba(30,30,30,.76); --tan:#e2e2e0; --soft:#e6e6e4; --hairline:#000;
   --serif:'Instrument Serif',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
   --display:'Clash Display','Inter',sans-serif; --mono:'Cousine',ui-monospace,monospace;
   --hand:'Ugly Dave','Gochi Hand',cursive;
   container:nakit / inline-size;
-  margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.65;
+  margin:0; background:var(--white); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.65;
   letter-spacing:.01em; text-align:left; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
 #na-root *,#na-root *::before,#na-root *::after{box-sizing:border-box;}
@@ -92,14 +92,14 @@
 @media(hover:hover){#na-root .copybtn:hover{background:#a31616;}#na-root .copybtn.copied:hover{background:var(--walnut);}}
 
 /* ---------- 7. screenshots ---------- */
-#na-root .na-shot__frame{position:relative;border:1px solid #d9d3c4;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(30,30,30,.08);}
+#na-root .na-shot__frame{position:relative;border:1px solid #dcdcda;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(30,30,30,.08);}
 #na-root .na-shot__frame img{width:100%;}
 #na-root .na-shot figcaption{margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--walnut);}
 #na-root .na-mark{position:absolute;border:3px solid var(--red);border-radius:10px;box-shadow:0 0 0 3px rgba(255,255,255,.85);pointer-events:none;}
 #na-root .na-shot--narrow{max-width:460px;}
 
 /* ---------- 8. notes and "You're done when" ---------- */
-#na-root .note{margin-top:20px;padding:16px 16px;background:var(--cream);border:1px solid var(--soft);border-radius:12px;font-size:16px;line-height:1.55;color:var(--ink);}
+#na-root .note{margin-top:20px;padding:16px 16px;background:var(--white);border:1px solid var(--soft);border-radius:12px;font-size:16px;line-height:1.55;color:var(--ink);}
 #na-root .bg-cream .note{background:var(--white);}
 #na-root .note b:first-child{color:var(--red);}
 #na-root .note p{color:var(--ink);}
@@ -128,8 +128,8 @@
 #na-root .na-faq__a{max-width:40em;padding:0 0 24px;}
 
 /* ---------- 10. finale ---------- */
-#na-root .finale{background:var(--wheat);}
-#na-root .close__note{max-width:620px;margin:0 auto;padding:48px 48px 40px;background:var(--white);border:1px solid var(--hairline);border-radius:20px;box-shadow:0 18px 44px rgba(30,30,30,.09);}
+#na-root .finale{background:var(--white);}
+#na-root .close__note{max-width:620px;margin:0 auto;padding:48px 48px 40px;background:var(--cream);border:1px solid var(--hairline);border-radius:20px;}
 #na-root .close__note h2{font-size:clamp(29px,4.3cqi,54px);}
 #na-root .close__note p{color:var(--walnut);}
 #na-root .close__note .close__sig{margin:24px 0 0;font-family:var(--hand);font-size:30px;line-height:1.2;color:var(--red);transform:rotate(-2deg);transform-origin:left center;}

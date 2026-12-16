@@ -76,7 +76,7 @@ Read every line against this before you hand it over.
 | FAQ | `na-faq` | Common questions |
 | Finale | `finale`, `close__note`, `close__sig` | The close and the sign-off |
 
-Colors: cream `#f8f6ee` and white sections, wheat `#eee3ba` bar and finale, red `#bd1b1b`, ink `#1e1e1e`. One red `<em>` in each headline. Serif for headlines, Clash Display capitals for step titles, Cousine for labels and copy boxes.
+Colors: **white is the base.** Every section is white. Cream `#f8f6ee` is only for two small cards (the facts card and the closing card), and wheat `#eee3ba` is only the thin bar at the top. Never use a full cream or wheat section. Accents: red `#bd1b1b`, ink `#1e1e1e`. One red `<em>` in each headline. Serif for headlines, Clash Display capitals for step titles, Cousine for labels and copy boxes.
 
 ## Things that break
 
