@@ -8,9 +8,9 @@
 .mb-stage{position:relative;overflow:hidden;border-radius:2px;background:var(--s-wheat);height:540px}
 .mb-cover{position:absolute;inset:0;padding:44px 44px 0}
 .mb-cover h2{font-family:var(--s-serif)!important;font-size:clamp(38px,4vw,58px)!important;line-height:1!important;letter-spacing:-.02em;margin:0 0 14px!important;color:var(--s-ink)}.mb-cover h2 em{color:var(--s-red)}
-.mb-cover p{font-size:16px;line-height:1.55;color:var(--s-walnut);margin:0 0 22px;max-width:25em}
+.mb-cover p{font-size:16px;line-height:1.55;color:var(--s-walnut);margin:0 0 22px;max-width:33em;text-wrap:pretty}
 .mb-btn{display:inline-flex;align-items:center;gap:12px;background:var(--s-red);color:#fff!important;border:1px solid var(--s-ink);border-radius:100px;font:700 12.5px/1 var(--s-mono);letter-spacing:.1em;text-transform:uppercase;padding:17px 26px;cursor:pointer;text-decoration:none!important;transition:background .2s}.mb-btn:hover{background:var(--s-red-deep)}.mb-btn:focus-visible{outline:2px solid var(--s-ink);outline-offset:3px}
-.mb-win{position:absolute;left:44px;right:-60px;top:272px;border:1px solid var(--s-ink);border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -22px rgba(0,0,0,.42);transform:rotate(-2deg);transform-origin:0 0}.mb-win img{display:block;width:100%}
+.mb-win{position:relative;width:calc(100% + 104px);margin-top:38px;border:1px solid var(--s-ink);border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -22px rgba(0,0,0,.42);transform:rotate(-2deg);transform-origin:0 0}.mb-win img{display:block;width:100%}
 /* help box */
 .ssk-dash #section-product_sidebar .ssk-help{align-items:center;padding:18px 20px}.ssk-dash .ssk-help b{display:block}.ssk-dash .ssk-help a{white-space:nowrap}
 /* checklist */
@@ -18,8 +18,8 @@
 .mb-list ol{list-style:none;margin:0;padding:0}.mb-list li{display:flex;align-items:center;border-top:1px solid var(--s-line)}.mb-list li:first-child{border-top:0}
 .ssk-dash .mb-list button{flex:none;width:44px;height:54px;margin-left:-11px;border:0;background:none;padding:0;display:grid;place-items:center;position:relative;cursor:pointer}.ssk-dash .mb-list button::before{content:'';width:22px;height:22px;border:1.5px solid var(--s-ink);border-radius:50%;transition:background .2s,border-color .2s}.ssk-dash .mb-list button::after{content:'';position:absolute;width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg);opacity:0}.ssk-dash .mb-list button:hover::before{border-color:var(--s-red)}.ssk-dash .mb-list button:focus{outline:0}.ssk-dash .mb-list button:focus-visible::before{outline:2px solid var(--s-ink);outline-offset:3px}
 .mb-list a{flex:1;padding:14px 0 14px 6px;font-size:15.5px;line-height:1.5;color:var(--s-ink);text-decoration:none}.mb-list a:hover{color:var(--s-red)}.mb-list .done button::before{background:var(--s-red);border-color:var(--s-red)}.mb-list .done button::after{opacity:1}.mb-list .done a{color:var(--s-muted)}
-@media(max-width:767px){.ssk-dash .main-content-spacer>.row:last-child{flex-direction:column-reverse}.ssk-dash #section-product_sidebar{margin-top:0}.mb-stage{height:430px}.mb-cover{padding:28px 24px 0}.mb-win{left:24px;right:-90px;top:262px}.mb-demo{padding:7px;margin:0}.ssk-dash .mb-card{width:100%;align-self:stretch}.ssk-dash .dashboard-welcome .media-body{width:100%;align-self:stretch!important}.ssk-dash #section-product_sidebar .ssk-help{margin-bottom:28px}.mb-cover h2{font-size:34px!important}}
-@media(min-width:992px) and (max-width:1279px){.mb-cover{padding:36px 28px 0}.mb-cover h2{font-size:36px!important}.mb-win{left:28px}}
+@media(max-width:767px){.ssk-dash .main-content-spacer>.row:last-child{flex-direction:column-reverse}.ssk-dash #section-product_sidebar{margin-top:0}.mb-stage{height:430px}.mb-cover{padding:28px 24px 0}.mb-demo{padding:7px;margin:0}.ssk-dash .mb-card{width:100%;align-self:stretch}.ssk-dash .dashboard-welcome .media-body{width:100%;align-self:stretch!important}.ssk-dash #section-product_sidebar .ssk-help{margin-bottom:28px}.mb-cover h2{font-size:34px!important}}
+@media(min-width:992px) and (max-width:1279px){.mb-cover{padding:36px 28px 0}.mb-cover h2{font-size:36px!important}}
 @media(min-width:768px) and (max-width:991px){.ssk-dash .mb-card{width:270px}.mb-list{padding:24px 20px 10px}}
 
 /* hero chart: the bars grow up from the line, once, when the page loads */
@@ -30,3 +30,15 @@
 .ssk-dash .dashboard-text:has(.mb-demo),.ssk-dash .dashboard-text:has(.mb-list),.ssk-dash .dashboard-text:has(.ssk-help){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important}
 .ssk-dash .dashboard-text:has(.mb-list){margin-bottom:32px!important}.ssk-dash .mb-list{margin-bottom:0}
 .ssk-dash .mb-win img,.ssk-dash .mb-card img{height:auto}
+
+/* SM-DOWNLOAD-BUTTONS v3 — big on-brand "Download your files" button (no drop shadow) for any lesson with attached files */
+.post-actions-container .downloads.dropdown{position:static!important;display:inline-block!important;}
+.downloads .downloads-trigger{display:none!important;}
+.downloads-dropdown.dropdown-menu{display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;border:none!important;box-shadow:none!important;background:transparent!important;transform:none!important;min-width:0!important;width:auto!important;inset:auto!important;}
+a.downloads-link.media{display:inline-flex!important;align-items:center;gap:10px!important;background:#bd1b1b!important;color:#fff!important;border:1px solid #1e1e1e!important;border-radius:100px!important;padding:16px 30px!important;margin:10px 0!important;max-width:100%!important;font-family:'Clash Display','Inter',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase!important;font-size:15px!important;line-height:1.1!important;text-decoration:none!important;box-shadow:none!important;white-space:normal!important;}
+a.downloads-link.media:hover{background:#a01717!important;}
+a.downloads-link.media .downloads-icon{order:1!important;display:inline-flex!important;flex:none!important;}
+a.downloads-link.media::before{content:"Download your files";order:2;font:inherit;letter-spacing:inherit;}
+a.downloads-link.media .media-body{display:none!important;}
+a.downloads-link.media .downloads-icon svg{width:18px!important;height:18px!important;}
+a.downloads-link.media .downloads-icon svg *{stroke:#fff!important;fill:#fff!important;}
