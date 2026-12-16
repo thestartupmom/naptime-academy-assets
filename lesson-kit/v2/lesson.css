@@ -1,0 +1,415 @@
+/* Naptime Academy lesson stylesheet, v2. One file for every course.
+   The look Meg approved on My Books lesson 8, 2026-12-16. How to use it: LESSON-KIT.md in this folder.
+   Link it by full commit, never @main. Never edit it once a live lesson is pinned: add, push, pin the new commit. */
+/* Naptime Academy lesson kit. One stylesheet for every lesson.
+   Read LESSON-KIT.md before you use it. Start from lesson-template.html.
+   Merged from the Carousel Kit lesson (course-lesson/na.css) and the Caption lesson
+   (my-favorite-claude-skills.css). Same look, one set of pieces.
+
+   SCOPE: every rule starts with #na-root, or only fires on a page that holds #na-root.
+   Nothing here can touch the rest of the Kajabi theme.
+   Live lessons pin this file to a commit. Change it, push, then use the new commit in new lessons. */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..800&family=Cousine:ital,wght@0,400;0,700;1,400&family=Gochi+Hand&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@500&display=swap');
+
+/* ---------- 1. tokens and resets ---------- */
+#na-root{
+  --red:#bd1b1b; --sage:#395848; --white:#fff; --cream:#f8f6ee; --wheat:#eee3ba;
+  --ink:#1e1e1e; --walnut:#4d3b2d; --muted:rgba(30,30,30,.76); --tan:#e3d6ac; --soft:#e7e3d9; --hairline:#000;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --display:'Clash Display','Inter',sans-serif; --mono:'Cousine',ui-monospace,monospace;
+  --hand:'Ugly Dave','Gochi Hand',cursive;
+  container:nakit / inline-size;
+  margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.65;
+  letter-spacing:.01em; text-align:left; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+#na-root *,#na-root *::before,#na-root *::after{box-sizing:border-box;}
+#na-root h1,#na-root h2,#na-root h3{font-family:var(--serif);font-weight:400;margin:0 0 .4em;color:var(--ink);line-height:1.05;letter-spacing:0;text-transform:none;text-wrap:balance;}
+#na-root h1{font-size:clamp(36px,5.8cqi,76px);letter-spacing:-.01em;}
+#na-root h2{font-size:clamp(29px,4.85cqi,62px);}
+#na-root h3{font-size:clamp(25px,2.7cqi,34px);}
+#na-root p{margin:0 0 1em;color:var(--muted);font-size:inherit;line-height:inherit;text-wrap:pretty;}
+#na-root p:last-child{margin-bottom:0;}
+#na-root b,#na-root strong{color:var(--ink);font-weight:600;}
+#na-root em{font-style:italic;color:var(--red);}
+#na-root a{color:var(--red);}
+#na-root img{display:block;max-width:100%;height:auto;border:0;}
+#na-root ul,#na-root ol{margin:0;padding:0;list-style:none;}
+#na-root figure{margin:0;}
+#na-root :focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+
+/* ---------- 2. page frame ---------- */
+#na-root .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+#na-root section{padding:80px 0;border-top:1px solid var(--hairline);}
+#na-root .hero{border-top:0;}
+#na-root .bg-white{background:var(--white);}
+#na-root .bg-cream{background:var(--cream);}
+#na-root .eyebrow{display:block;margin:0 0 16px;font-family:var(--display);font-weight:700;font-size:14px;line-height:1.4;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);}
+#na-root .lead{font-size:20px;font-weight:400;line-height:1.6;color:var(--walnut);}
+#na-root .hand{display:inline-block;font-family:var(--hand);color:var(--red);font-size:26px;line-height:1.1;transform:rotate(-3deg);}
+#na-root .head{max-width:36em;margin:0 0 44px;}
+#na-root .head .lead{margin:0;}
+
+/* ---------- 3. Before you begin bar ---------- */
+#na-root .na-before{padding:12px 0;background:var(--wheat);border-bottom:1px solid var(--hairline);}
+#na-root .na-before p{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0;font-size:15px;line-height:1.5;color:var(--walnut);text-align:center;}
+#na-root .na-before__tag{flex:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:#fff;background:var(--ink);border-radius:100px;padding:5px 12px;}
+
+/* ---------- 4. hero ---------- */
+#na-root .hero{background:var(--white);padding:64px 0 68px;}
+#na-root .hero__grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px 60px;align-items:start;}
+#na-root .hero__grid>*{min-width:0;}
+#na-root .hero h1{margin:0 0 .28em;}
+#na-root .hero .lead{margin:0;max-width:34em;}
+#na-root .hero .hand{margin-top:24px;}
+#na-root .glance{background:var(--cream);border:1px solid var(--hairline);border-radius:20px;padding:24px 24px;}
+#na-root .glance__title{margin:0 0 16px;font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);}
+#na-root .facts{display:grid;gap:12px;}
+#na-root .facts li{position:relative;padding-left:28px;font-size:15px;line-height:1.45;color:var(--ink);}
+#na-root .facts li::before{content:'';position:absolute;left:2px;top:.28em;width:13px;height:7px;border:solid var(--red);border-width:0 0 2px 2px;transform:rotate(-45deg);}
+
+/* ---------- 5. steps: words stay put on the left, pictures move on the right ---------- */
+#na-root .na-step{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start;}
+#na-root .na-step+.na-step{margin-top:72px;padding-top:72px;border-top:1px solid var(--soft);}
+#na-root .na-step>*{min-width:0;}
+#na-root .na-step__do{position:sticky;top:100px;}
+#na-root .na-step__n{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);border:1px solid var(--ink);color:#fff;font-family:var(--mono);font-size:16px;font-weight:700;line-height:1;}
+#na-root .na-step__h{display:flex;align-items:center;gap:16px;margin:0 0 16px;}
+#na-root .na-step__h h3{margin:0;font-family:var(--display);font-weight:600;font-size:16px;line-height:1.35;letter-spacing:.1em;text-transform:uppercase;}
+#na-root .na-step__see{display:grid;gap:24px;}
+/* a step with no picture: one calm column */
+#na-root .na-step--plain{display:block;}
+#na-root .na-step--plain .na-step__do{position:static;max-width:40em;}
+
+/* ---------- 6. copy boxes ---------- */
+#na-root .codebox{margin-top:20px;background:var(--white);border:1px solid #2c2720;border-radius:20px;box-shadow:0 10px 26px rgba(30,30,30,.08);overflow:hidden;}
+#na-root .codebox__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:#2c2720;}
+#na-root .codebox__label{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;line-height:1.3;text-transform:uppercase;color:#fff;}
+#na-root .codebox pre{margin:0;padding:16px 16px 20px;border:0;border-radius:0;background:none;font-family:var(--mono);font-size:14.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;max-height:none;}
+/* the Spanish meaning, right under an English copy box */
+#na-root .codebox__gloss{margin:12px 4px 0;font-size:14.5px;line-height:1.5;color:var(--muted);}
+#na-root .copybtn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:84px;min-height:44px;padding:0 16px;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.05em;line-height:1;text-transform:uppercase;background:var(--red);color:#fff;border:1px solid var(--hairline);border-radius:100px;cursor:pointer;box-shadow:none;}
+#na-root .copybtn.copied{background:var(--walnut);}
+@media(hover:hover){#na-root .copybtn:hover{background:#a31616;}#na-root .copybtn.copied:hover{background:var(--walnut);}}
+
+/* ---------- 7. screenshots ---------- */
+#na-root .na-shot__frame{position:relative;border:1px solid #d9d3c4;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(30,30,30,.08);}
+#na-root .na-shot__frame img{width:100%;}
+#na-root .na-shot figcaption{margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--walnut);}
+#na-root .na-mark{position:absolute;border:3px solid var(--red);border-radius:10px;box-shadow:0 0 0 3px rgba(255,255,255,.85);pointer-events:none;}
+#na-root .na-shot--narrow{max-width:460px;}
+
+/* ---------- 8. notes and "You're done when" ---------- */
+#na-root .note{margin-top:20px;padding:16px 16px;background:var(--cream);border:1px solid var(--soft);border-radius:12px;font-size:16px;line-height:1.55;color:var(--ink);}
+#na-root .bg-cream .note{background:var(--white);}
+#na-root .note b:first-child{color:var(--red);}
+#na-root .note p{color:var(--ink);}
+#na-root .na-done{position:relative;padding:16px 0 0 34px;border-top:1px solid #d9d3c4;font-size:16px;line-height:1.55;color:var(--ink);}
+#na-root .na-done::before{content:'';position:absolute;left:0;top:17px;width:22px;height:22px;border-radius:50%;background:var(--sage);}
+#na-root .na-done::after{content:'';position:absolute;left:6px;top:23px;width:10px;height:6px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg);}
+#na-root .na-done b{color:var(--sage);}
+#na-root .na-step__see .note,#na-root .na-step__see .na-done{margin-top:0;}
+#na-root .na-step__do .na-done,#na-root .na-stack>*+*{margin-top:20px;}
+
+/* ---------- 9. question list, cheat sheet, FAQ ---------- */
+#na-root .na-rows{border-top:1px solid #d9d3c4;}
+#na-root .na-rows>li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6px 36px;padding:24px 0;border-bottom:1px solid #d9d3c4;}
+#na-root .na-rows__q{font-weight:600;color:var(--ink);line-height:1.45;}
+#na-root .na-rows__q small{display:block;margin-bottom:3px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--red);}
+#na-root .na-rows__a{font-size:16.5px;line-height:1.55;color:var(--muted);}
+#na-root .na-rows--say>li{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 24px;padding:16px 0;}
+#na-root .na-rows--say pre{margin:0;padding:0;border:0;background:none;font-family:var(--mono);font-size:16px;font-weight:700;line-height:1.5;color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word;}
+#na-root .na-rows--say p{margin:2px 0 0;font-size:15.5px;line-height:1.5;}
+#na-root .na-faq{border-top:1px solid #d9d3c4;}
+#na-root .na-faq details{border-bottom:1px solid #d9d3c4;}
+#na-root .na-faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:20px 0;font-size:19px;font-weight:600;line-height:1.4;color:var(--ink);cursor:pointer;list-style:none;}
+#na-root .na-faq summary::-webkit-details-marker{display:none;}
+#na-root .na-faq summary::after{content:'';flex:none;width:10px;height:10px;margin:-5px 6px 0 0;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(45deg);}
+#na-root .na-faq details[open] summary::after{margin-top:5px;transform:rotate(225deg);}
+#na-root .na-faq__a{max-width:40em;padding:0 0 24px;}
+
+/* ---------- 10. finale ---------- */
+#na-root .finale{background:var(--wheat);}
+#na-root .close__note{max-width:620px;margin:0 auto;padding:48px 48px 40px;background:var(--white);border:1px solid var(--hairline);border-radius:20px;box-shadow:0 18px 44px rgba(30,30,30,.09);}
+#na-root .close__note h2{font-size:clamp(29px,4.3cqi,54px);}
+#na-root .close__note p{color:var(--walnut);}
+#na-root .close__note .close__sig{margin:24px 0 0;font-family:var(--hand);font-size:30px;line-height:1.2;color:var(--red);transform:rotate(-2deg);transform-origin:left center;}
+
+/* ---------- 11. English / Spanish, no JavaScript (same as the Carousel Kit) ---------- */
+#na-root .na-anchor{display:block;height:0;scroll-margin-top:120px;}
+#na-root .na-lang{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:-32px 0 24px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase;}
+#na-root .na-lang a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:rgba(30,30,30,.62);}
+#na-root .na-lang a span{padding:4px 0;border-bottom:1.5px solid transparent;}
+#na-root .na-lang i{font-style:normal;color:rgba(30,30,30,.3);}
+#na-root .na-lang .na-lang__en{color:var(--red);}
+#na-root .na-lang .na-lang__en span{border-bottom-color:var(--red);}
+#na-root .na-es{display:none;}
+#na-root:has(#na-es:target,.na-es :target) .na-es{display:block;}
+#na-root:has(#na-es:target,.na-es :target) .na-en{display:none;}
+#na-root:has(#na-es:target,.na-es :target) .na-lang__en{color:rgba(30,30,30,.62);}
+#na-root:has(#na-es:target,.na-es :target) .na-lang__en span{border-bottom-color:transparent;}
+#na-root:has(#na-es:target,.na-es :target) .na-lang__es{color:var(--red);}
+#na-root:has(#na-es:target,.na-es :target) .na-lang__es span{border-bottom-color:var(--red);}
+
+/* ---------- 12. narrow columns. These measure the lesson column, not the screen,
+   so a lesson beside the Kajabi sidebar stacks at the right moment. ---------- */
+@container nakit (max-width:1024px){
+  #na-root .na-step{gap:44px;}
+  #na-root .hero__grid{column-gap:40px;}
+}
+@container nakit (max-width:760px){
+  #na-root section{padding:56px 0;}
+  #na-root .hero{padding:44px 0 48px;}
+  #na-root .hero__grid,#na-root .na-step{grid-template-columns:minmax(0,1fr);gap:24px;}
+  #na-root .na-step__do{position:static;}
+  #na-root .na-step+.na-step{margin-top:52px;padding-top:52px;}
+  #na-root .head{margin-bottom:32px;}
+  #na-root .na-rows:not(.na-rows--say)>li{grid-template-columns:minmax(0,1fr);}
+  #na-root .na-lang{margin:-24px 0 16px;}
+}
+@container nakit (max-width:480px){
+  #na-root .wrap{padding:0 16px;}
+  #na-root .eyebrow{font-size:12px;letter-spacing:.16em;margin-bottom:12px;}
+  #na-root .lead{font-size:18px;}
+  #na-root .close__note{padding:32px 24px 32px;border-radius:16px;}
+  #na-root .close__note .close__sig{font-size:27px;}
+  #na-root .na-mark{border-width:2px;border-radius:7px;}
+  #na-root .na-faq summary{font-size:18px;}
+}
+/* a very short window: let long instructions scroll instead of sticking */
+@media(max-height:620px){#na-root .na-step__do{position:static;}}
+
+/* ---------- 13. Kajabi's own lesson chrome. Only fires on a page that holds #na-root. ---------- */
+.main-content-container:has(#na-root){max-width:none!important;padding-left:0!important;padding-right:0!important;}
+.main-content-container:has(#na-root)>.post-body-title,
+.main-content-container:has(#na-root)>hr{display:none;}
+.post-body:has(#na-root){padding-bottom:0!important;}
+
+/* ---------- 14. printing: everything open, nothing sticky ---------- */
+@media print{
+  #na-root .na-step__do{position:static;}
+  #na-root .copybtn,#na-root .na-lang{display:none;}
+  #na-root .na-shot,#na-root .codebox,#na-root .na-done,#na-root .note,#na-root .na-rows>li{break-inside:avoid;}
+}
+@media(prefers-reduced-motion:reduce){#na-root *{animation:none!important;transition:none!important;}}
+
+
+/* ================= v2 look ================= */
+/* icons, used all down the page */
+body #na-root{--i-file:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z%22/%3E%3Cpath d=%22M14 2v4a2 2 0 0 0 2 2h4%22/%3E%3Cpath d=%22M10 9H8%22/%3E%3Cpath d=%22M16 13H8%22/%3E%3Cpath d=%22M16 17H8%22/%3E%3C/svg%3E");--i-folder:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z%22/%3E%3Cpath d=%22M9 13l2 2 4-4%22/%3E%3C/svg%3E");--i-inbox:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M22 12h-6l-2 3h-4l-2-3H2%22/%3E%3Cpath d=%22M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z%22/%3E%3C/svg%3E");--i-receipt:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z%22/%3E%3Cpath d=%22M8 8h8%22/%3E%3Cpath d=%22M8 12h8%22/%3E%3Cpath d=%22M8 16h5%22/%3E%3C/svg%3E");--i-cal:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 2v4%22/%3E%3Cpath d=%22M16 2v4%22/%3E%3Cpath d=%22M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z%22/%3E%3Cpath d=%22M3 10h18%22/%3E%3C/svg%3E");}
+body #na-root .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cream);}
+body #na-root .ico::before{content:'';width:22px;height:22px;background:var(--ink);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;}
+body #na-root .before+section{padding-top:32px;} /* the language switch sits at the top of this one */
+/* no sticky scroll */
+body #na-root .na-step__do{position:static;}
+/* order of importance: page title, section heading, step title, text. The small label stays quiet. */
+body #na-root .head{max-width:none;}
+body #na-root .head h2{font-size:clamp(36px,6.6cqi,68px);line-height:1;}
+body #na-root .head .eyebrow{font-size:12px;color:var(--walnut);}
+/* steps: number, title, text and boxes all start on one left edge */
+body #na-root .na-step__h{display:block;margin:0 0 12px;}
+body #na-root .na-step__n{margin:0 0 16px;}
+body #na-root .na-step__h h3{font-size:18px;line-height:26px;letter-spacing:.06em;}
+body #na-root .na-step__do p{font-size:16px;line-height:26px;}
+body #na-root .na-step__do .codebox__gloss{margin-left:0;font-size:14.5px;line-height:22px;}
+/* right side of a step: only the picture. "You're done when" ends the words on the left. */
+body #na-root .na-step__do .done{margin-top:20px;color:var(--ink);}
+body #na-root .done b{display:block;font-weight:600;}
+/* pictures: one frame width, whole picture, centered, height capped on the tall one */
+body #na-root .na-shot__frame{display:flex;justify-content:center;}
+body #na-root .na-shot__frame:has(.na-pic--tall){background:#fffdfc;} /* same color as that picture */
+body #na-root .na-pic{position:relative;width:100%;}
+body #na-root .na-pic--tall{max-width:417px;} /* 960x1290 picture, so 560px tall at most */
+/* steps: same space everywhere, one thin line between */
+body #na-root .na-step+.na-step{margin-top:64px;padding-top:64px;border-top:1px solid #d9d3c4;}
+/* top section: wheat, big title, then one checklist that runs edge to edge */
+body #na-root .hero{background:var(--wheat);padding:56px 0;}
+body #na-root .na-lang{position:relative;z-index:1;margin:0 0 20px;}
+body #na-root .hero__grid{grid-template-columns:minmax(0,1fr);gap:0;}
+body #na-root .hero__grid>div{display:contents;}
+body #na-root .hero .eyebrow,body #na-root .hero .lead{grid-column:1/-1;}
+body #na-root .hero .eyebrow{margin:0 0 28px;}
+body #na-root .hero h1{margin:0;font-size:clamp(46px,9cqi,104px);line-height:.95;letter-spacing:-.02em;}
+body #na-root .hero h1 em{display:block;}
+body #na-root .hero .lead{max-width:none;margin:28px 0 32px;font-size:20px;line-height:1.5;color:var(--ink);}
+/* quick fixes: flat rows on the same two columns as the steps, no cards */
+body #na-root .fixes{border-top:1px solid #d9d3c4;}
+body #na-root .fixes>li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px 64px;align-items:center;padding:28px 0;border-bottom:1px solid #d9d3c4;}
+body #na-root .fixes>li:last-child{padding-bottom:0;border-bottom:0;}
+body #na-root .fixes h3{margin:0 0 8px;font-family:var(--display);font-size:18px;font-weight:600;line-height:26px;letter-spacing:.06em;text-transform:uppercase;}
+body #na-root .fixes p{font-size:16px;line-height:26px;}
+body #na-root .codebox{display:flex;align-items:center;margin:14px 0 0;padding:6px 6px 6px 16px;border:1px solid var(--ink);border-radius:14px;box-shadow:none;}
+body #na-root .codebox__bar{order:2;flex:none;padding:0;background:none;}
+body #na-root .codebox__label{display:none;}
+body #na-root .codebox pre{flex:1;min-width:0;padding:0;line-height:22px;}
+body #na-root .codebox__gloss{margin:8px 0 0;padding:0;font-size:14.5px;line-height:22px;}
+body #na-root .fixes .codebox{margin:0;}
+/* ending: one white box, the twin of "Before you close" at the top */
+body #na-root .nexts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:28px 24px;background:var(--white);border:1px solid var(--ink);border-radius:20px;}
+body #na-root .nexts>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;}
+body #na-root .nexts h3{margin:0 0 2px;font-family:var(--sans);font-size:16px;font-weight:600;line-height:22px;}
+body #na-root .nexts p{font-size:16px;line-height:22px;color:var(--ink);text-wrap:balance;}
+body #na-root .finale{background:var(--wheat);}
+body #na-root .finale .head{margin-bottom:40px;}
+@container nakit (max-width:1024px){
+  body #na-root .fixes>li{column-gap:44px;}
+}
+@container nakit (max-width:760px){
+  body #na-root .hero{padding:40px 0 48px;}
+  body #na-root .hero__grid{grid-template-columns:minmax(0,1fr);}
+  body #na-root .hero .eyebrow{margin:0 0 16px;}
+  body #na-root .hero .lead{margin:20px 0 28px;}
+}
+@container nakit (max-width:760px){
+  body #na-root .na-step+.na-step{margin-top:48px;padding-top:48px;}
+}
+@container nakit (max-width:760px){
+  body #na-root .fixes>li{grid-template-columns:minmax(0,1fr);row-gap:16px;padding:24px 0;}
+  body #na-root .finale .head{margin-bottom:28px;}
+  body #na-root .nexts{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px;}
+}
+/* unslop: one small-caps label, one line color, no shadows, 4px spacing */
+body #na-root{letter-spacing:0;--hairline:var(--ink);}
+body #na-root .eyebrow,body #na-root .hero .eyebrow,body #na-root .head .eyebrow,body #na-root .glance__title,body #na-root .na-lang{font-family:var(--display);font-size:12px;font-weight:700;line-height:16px;letter-spacing:.18em;}
+body #na-root .eyebrow,body #na-root .head .eyebrow{color:var(--ink);}
+body #na-root .na-shot__frame{box-shadow:none;}
+body #na-root .na-mark{box-shadow:none;}
+body #na-root .nexts{padding:24px;}
+body #na-root .nexts h3{margin:0;}
+body #na-root .codebox{margin-top:16px;padding:4px 4px 4px 20px;border-radius:28px;}
+body #na-root .codebox pre{font-size:15px;line-height:24px;}
+body #na-root .fixes .codebox{margin-top:0;}
+body #na-root .codebox__gloss{margin-top:8px;padding-left:0;}
+body #na-root .head h2{margin-bottom:0;}
+/* steps, set like the Carousel Kit lesson: number beside the title, everything under it on the title's edge */
+body #na-root .na-step__do{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;align-content:start;}
+body #na-root .na-step__h{display:contents;}
+body #na-root .na-step__n{margin:0;align-self:start;}
+body #na-root .na-step__do>*:not(.na-step__h){grid-column:2;}
+body #na-root .na-step__h h3,body #na-root .fixes h3{font-size:15px;line-height:24px;letter-spacing:.1em;}
+body #na-root .na-step__h h3{align-self:start;padding:10px 0 8px;}
+body #na-root .na-step__do p,body #na-root .fixes p{margin:0;font-size:18px;line-height:30px;letter-spacing:.02em;}
+body #na-root .fixes h3{margin:0 0 4px;}
+body #na-root .na-step__do p+p,body #na-root .na-step__do .done{margin-top:12px;color:var(--muted);}
+body #na-root .na-step__do .codebox+.done,body #na-root .na-step__do .codebox__gloss+.done{margin-top:20px;}
+body #na-root .na-step__do .codebox__gloss,body #na-root .fixes .codebox__gloss{margin-top:8px;font-size:15px;line-height:24px;}
+body #na-root .done b{display:inline;}
+body #na-root .na-step{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);}
+@container nakit (max-width:900px){
+  body #na-root .na-step,body #na-root .fixes>li{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:32px;}
+  body #na-root .na-step__do{column-gap:12px;}
+  body #na-root .na-step__do p,body #na-root .fixes p{font-size:17px;line-height:28px;}
+  body #na-root .na-step__do .codebox{padding-left:16px;}
+}
+/* only phones stack */
+@container nakit (max-width:640px){
+  body #na-root .na-step,body #na-root .fixes>li{grid-template-columns:minmax(0,1fr);row-gap:20px;}
+}
+@container nakit (max-width:560px){
+  body #na-root .na-step__do{column-gap:12px;}
+  body #na-root .na-step__see{padding-left:0;}
+  body #na-root .na-step__do p,body #na-root .fixes p{font-size:17px;line-height:28px;}
+}
+/* hero: words left, the statement and the books ending on the same number right. Phones put the picture under the words. */
+body #na-root .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:56px;grid-template-rows:1fr auto auto 1fr;}
+body #na-root .hero{padding:72px 0;}
+body #na-root .hero .eyebrow{grid-area:1/1;align-self:end;}
+body #na-root .hero h1{grid-area:2/1;font-size:clamp(72px,7.6cqi,92px);}
+body #na-root .hero .lead{grid-area:3/1;max-width:440px;margin:28px 0 0;}
+body #na-root .hero__grid>.proof{display:block;position:relative;grid-area:1/2/5/3;align-self:center;}
+body #na-root .proof__row{position:relative;}
+body #na-root .proof img{display:block;width:100%;height:auto;}
+body #na-root .proof__bank{position:relative;width:89.1%;margin-left:5.45%;overflow:hidden;border:1px solid var(--ink);border-radius:4px;}
+body #na-root .proof__books{position:relative;margin-top:-4.5%;padding:6px 0;background:#fff;border:1px solid var(--ink);border-radius:16px;overflow:hidden;}
+@container nakit (max-width:960px){
+  body #na-root .hero{padding:56px 0;}
+  body #na-root .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;}
+  body #na-root .hero h1{font-size:7.6cqi;}
+  body #na-root .hero .lead{margin-top:20px;font-size:18px;line-height:28px;}
+  body #na-root .proof .na-mark{border-width:2px;border-radius:7px;}
+}
+@container nakit (max-width:640px){
+  body #na-root .hero{padding:40px 0;}
+  body #na-root .hero__grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}
+  body #na-root .hero h1{font-size:clamp(40px,12cqi,64px);}
+  body #na-root .hero__grid>.proof{grid-area:4/1;width:100%;max-width:440px;margin-top:32px;}
+}
+/* ready first: a small callout strip between the hero and the lesson, not a main section.
+   Same two columns and icon circles as "What to do next". */
+body #na-root .before{padding:48px 0;}
+body #na-root .before .head{margin:0 0 24px;}
+body #na-root .before .head h2{margin:0;font-family:var(--display);font-size:15px;font-weight:600;line-height:24px;letter-spacing:.1em;text-transform:uppercase;text-wrap:balance;}
+body #na-root .ready{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:20px 32px;margin:0;padding:0;list-style:none;}
+body #na-root .ready li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;margin:0;padding:0;font-size:16px;line-height:24px;color:var(--ink);text-wrap:balance;}
+body #na-root .ready li::before{content:'';width:44px;height:44px;border-radius:50%;background:var(--i) center/22px no-repeat var(--cream);}
+@container nakit (max-width:960px){
+  body #na-root .before{padding:40px 0;}
+}
+@container nakit (max-width:560px){
+  body #na-root .ready{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:16px;}
+}
+/* one text spacing, one picture corner, the ending box set like the strip at the top */
+body #na-root .hero .lead,body #na-root .ready li,body #na-root .nexts h3,body #na-root .nexts p,body #na-root .codebox__gloss{letter-spacing:.02em;}
+body #na-root .proof__books{padding:8px 0;border-radius:12px;}
+body #na-root .nexts>li{gap:16px;}
+body #na-root .nexts h3,body #na-root .nexts p{line-height:24px;}
+/* ---------- the rest of the lesson pieces, in the same look ---------- */
+/* icons: put class="i-file" (or any name below) on a .ready or .nexts item */
+body #na-root{--i-laptop:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2212%22 rx=%222%22/%3E%3Cpath d=%22M2 20h20%22/%3E%3C/svg%3E");--i-chat:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z%22/%3E%3C/svg%3E");--i-lock:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%2211%22 width=%2218%22 height=%2211%22 rx=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 10 0v4%22/%3E%3C/svg%3E");--i-check:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z%22/%3E%3Cpath d=%22m9 12 2 2 4-4%22/%3E%3C/svg%3E");--i-mail:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%222%22 y=%224%22 width=%2220%22 height=%2216%22 rx=%222%22/%3E%3Cpath d=%22m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7%22/%3E%3C/svg%3E");--i-card:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%222%22 y=%225%22 width=%2220%22 height=%2214%22 rx=%222%22/%3E%3Cpath d=%22M2 10h20%22/%3E%3C/svg%3E");--i-wifi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20h.01%22/%3E%3Cpath d=%22M2 8.82a15 15 0 0 1 20 0%22/%3E%3Cpath d=%22M5 12.86a10 10 0 0 1 14 0%22/%3E%3Cpath d=%22M8.5 16.43a5 5 0 0 1 7 0%22/%3E%3C/svg%3E");--i-next:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14%22/%3E%3Cpath d=%22m12 5 7 7-7 7%22/%3E%3C/svg%3E");--i-list:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 6h.01%22/%3E%3Cpath d=%22M3 12h.01%22/%3E%3Cpath d=%22M3 18h.01%22/%3E%3Cpath d=%22M8 6h13%22/%3E%3Cpath d=%22M8 12h13%22/%3E%3Cpath d=%22M8 18h13%22/%3E%3C/svg%3E");--i-bag:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z%22/%3E%3Cpath d=%22M3 6h18%22/%3E%3Cpath d=%22M16 10a4 4 0 0 1-8 0%22/%3E%3C/svg%3E");--i-hash:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9h16%22/%3E%3Cpath d=%22M4 15h16%22/%3E%3Cpath d=%22M10 3 8 21%22/%3E%3Cpath d=%22M16 3l-2 18%22/%3E%3C/svg%3E");--i-help:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z%22/%3E%3Cpath d=%22M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3%22/%3E%3Cpath d=%22M12 17h.01%22/%3E%3C/svg%3E");--i-save:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%231e1e1e%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z%22/%3E%3C/svg%3E");}
+body #na-root .i-file{--i:var(--i-file);}body #na-root .i-folder{--i:var(--i-folder);}body #na-root .i-inbox{--i:var(--i-inbox);}body #na-root .i-receipt{--i:var(--i-receipt);}body #na-root .i-cal{--i:var(--i-cal);}body #na-root .i-laptop{--i:var(--i-laptop);}body #na-root .i-chat{--i:var(--i-chat);}body #na-root .i-lock{--i:var(--i-lock);}body #na-root .i-check{--i:var(--i-check);}body #na-root .i-mail{--i:var(--i-mail);}body #na-root .i-card{--i:var(--i-card);}body #na-root .i-wifi{--i:var(--i-wifi);}body #na-root .i-next{--i:var(--i-next);}body #na-root .i-list{--i:var(--i-list);}body #na-root .i-bag{--i:var(--i-bag);}body #na-root .i-hash{--i:var(--i-hash);}body #na-root .i-help{--i:var(--i-help);}body #na-root .i-save{--i:var(--i-save);}
+body #na-root .ico{--i:inherit;}
+/* section under a heading: an optional line of text */
+body #na-root .head .lead{max-width:38em;margin:20px 0 0;font-size:18px;line-height:30px;letter-spacing:.02em;color:var(--muted);}
+body #na-root .head .lead em{font-family:inherit;font-style:italic;color:inherit;}
+/* hero picture: one card (.proof__one), or a page with a card on top (.proof__bank + .proof__books) */
+body #na-root .proof__one{position:relative;background:#fff;border:1px solid var(--ink);border-radius:12px;overflow:hidden;}
+body #na-root .hero--long h1{font-size:clamp(56px,6cqi,72px);}
+/* steps: more than one picture, and steps with no picture (title left, words right) */
+body #na-root .na-step__see .na-shot+.na-shot{margin-top:24px;}
+body #na-root .na-words p{margin:0;font-size:18px;line-height:30px;letter-spacing:.02em;color:var(--muted);}
+body #na-root .na-step.na-step--plain{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);}
+body #na-root .na-step--plain .na-step__do{max-width:none;}
+body #na-root .na-words{padding-top:7px;}
+body #na-root .na-words p+p,body #na-root .na-words .done{margin-top:12px;}
+body #na-root .na-words b{font-weight:600;color:var(--ink);}
+body #na-root .na-words .codebox+p:not(.codebox__gloss),body #na-root .na-words .codebox__gloss+p{margin-top:20px;}
+body #na-root .na-words .codebox__gloss{margin-top:8px;font-size:15px;line-height:24px;}
+body #na-root .na-step__do .codebox+p:not(.codebox__gloss),body #na-root .na-step__do .codebox__gloss+p{margin-top:20px;}
+/* a long message to copy: words first, button under them */
+body #na-root .codebox:not(.codebox--long) pre{padding-right:8px;}
+body #na-root .codebox--long{display:block;padding:16px 20px 12px;border-radius:20px;}
+body #na-root .codebox--long pre{padding:0;font-size:14px;line-height:22px;}
+body #na-root .codebox--long .codebox__bar{display:flex;justify-content:flex-end;padding:0;}
+body #na-root .codebox--long{display:flex;flex-direction:column;align-items:stretch;gap:12px;}
+body #na-root .codebox--long pre{flex:none;}
+/* question and answer rows, on the same two columns as the steps */
+body #na-root .fixes>li>p{margin:0;font-size:18px;line-height:30px;letter-spacing:.02em;color:var(--muted);}
+body #na-root .fixes--qa>li{align-items:start;}
+body #na-root .fixes--qa h3{margin:3px 0 0;}
+body #na-root .fixes h3.said{margin:0;font-family:var(--sans);font-size:18px;line-height:30px;letter-spacing:.02em;text-transform:none;}
+body #na-root .fixes h3.said:has(small){display:grid;grid-template-columns:36px minmax(0,1fr);}
+body #na-root .fixes h3 small{font-family:var(--mono);font-size:16px;font-weight:700;line-height:inherit;color:var(--red);}
+body #na-root .fixes b{font-weight:600;color:var(--ink);}
+/* questions that fold */
+body #na-root .na-faq summary{padding:20px 0;font-size:18px;line-height:28px;letter-spacing:.02em;}
+body #na-root .na-faq__a{max-width:40em;}
+body #na-root .na-faq__a p{margin:0;font-size:18px;line-height:30px;letter-spacing:.02em;color:var(--muted);}
+/* three things in the strip, or one thing at the end */
+body #na-root .ready--3{grid-template-columns:repeat(3,minmax(0,1fr));}
+body #na-root .nexts--1{grid-template-columns:minmax(0,1fr);}
+body #na-root .nexts h3{overflow-wrap:anywhere;}
+@container nakit (max-width:960px){body #na-root .hero--long h1{font-size:6cqi;}}
+@container nakit (max-width:900px){
+  body #na-root .na-step.na-step--plain{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);}
+  body #na-root .fixes>li>p,body #na-root .na-words p,body #na-root .fixes h3.said,body #na-root .na-faq__a p{font-size:17px;line-height:28px;}
+  body #na-root .ready--3{gap:20px 24px;}
+  body #na-root .ready--3 li{gap:12px;}
+}
+@container nakit (max-width:640px){
+  body #na-root .na-step.na-step--plain{grid-template-columns:minmax(0,1fr);row-gap:0;}
+  body #na-root .na-words{padding:0 0 0 56px;}
+  body #na-root .fixes--qa>li{row-gap:8px;}
+  body #na-root .hero--long h1{font-size:clamp(36px,10cqi,56px);}
+  body #na-root .ready--3{grid-template-columns:minmax(0,1fr);gap:16px;}
+}
