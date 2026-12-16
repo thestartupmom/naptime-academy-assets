@@ -21,6 +21,11 @@
 @media(max-width:767px){.ssk-dash .main-content-spacer>.row:last-child{flex-direction:column-reverse}.ssk-dash #section-product_sidebar{margin-top:0}.mb-stage{height:430px}.mb-cover{padding:28px 24px 0}.mb-win{left:24px;right:-90px;top:262px}.mb-demo{padding:7px;margin:0}.ssk-dash .mb-card{width:100%;align-self:stretch}.ssk-dash .dashboard-welcome .media-body{width:100%;align-self:stretch!important}.ssk-dash #section-product_sidebar .ssk-help{margin-bottom:28px}.mb-cover h2{font-size:34px!important}}
 @media(min-width:992px) and (max-width:1279px){.mb-cover{padding:36px 28px 0}.mb-cover h2{font-size:36px!important}.mb-win{left:28px}}
 @media(min-width:768px) and (max-width:991px){.ssk-dash .mb-card{width:270px}.mb-list{padding:24px 20px 10px}}
+
+/* hero chart: the bars grow up from the line, once, when the page loads */
+.mb-chart{display:block;width:100%;height:auto;font-family:var(--s-sans)}.mb-chart text{font-size:16px;fill:#6b635d}.mb-chart .t{font-size:21px;font-weight:700;fill:#1e1e1e}.mb-chart .now{font-weight:700;fill:#7a5f35}.mb-chart line{stroke:#ece7df;stroke-width:1.5}
+.mb-chart .b{transform-box:fill-box;transform-origin:50% 100%;animation:mbGrow .85s cubic-bezier(.16,1,.3,1) both}@keyframes mbGrow{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){.mb-chart .b{animation:none}}
 /* Kajabi only: its own white box around each text block goes */
 .ssk-dash .dashboard-text:has(.mb-demo),.ssk-dash .dashboard-text:has(.mb-list),.ssk-dash .dashboard-text:has(.ssk-help){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;overflow:visible!important}
 .ssk-dash .dashboard-text:has(.mb-list){margin-bottom:32px!important}.ssk-dash .mb-list{margin-bottom:0}
