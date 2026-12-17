@@ -47,7 +47,7 @@ One red idea per headline. No small label stacked over a section heading.
 
 ## Never
 
-- No "love, Meg" or any sign-off.
+- No personal sign-off at the end.
 - Nothing sticks while you scroll.
 - No box inside a box, no shadows, no colored strips under pictures, no icons without a reason.
 - No new colors, fonts or layouts. If a piece is missing, add it to a new version of this stylesheet and write it down here.
