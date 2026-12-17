@@ -1,0 +1,4 @@
+# na.js points these at the real files in naptime-academy-claude-skills/skills/ when the page opens.
+naptime-academy-skills/dist/[a-z-]+\.zip$
+# Pages on thestartupmom.com, not files in this repo.
+^file://.*/naptime-academy-assets/(privacy|terms)$

@@ -4,7 +4,9 @@
 set -uo pipefail
 PATTERNS="${1:-config/banned-patterns.txt}"
 fail=0; warn=0
-files=$(git -c core.quotePath=false ls-files | grep -Ei '\.(html?|md|mdx|txt|json|jsx?|tsx?|liquid|css|vue|svelte)$' | grep -v -e 'banned-patterns.txt$' -e 'node_modules/' || true)
+# Saved copies of old Kajabi themes (website repo). They are records of the past, not pages, so they are not checked.
+SNAPSHOTS='^canvas/_port/.*(backup|BACKUP|AFTER-port|live-|source-|/theme-)[^/]*(/[^/]*)?\.(json|txt)$'
+files=$(git -c core.quotePath=false ls-files | grep -Ei '\.(html?|md|mdx|txt|json|jsx?|tsx?|liquid|css|vue|svelte)$' | grep -v -e 'banned-patterns.txt$' -e 'node_modules/' | grep -vE "$SNAPSHOTS" || true)
 [ -z "$files" ] && { echo "banned: no files to check"; exit 0; }
 while IFS= read -r line; do
   case "$line" in ''|'#'*) continue;; esac

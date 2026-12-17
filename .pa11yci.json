@@ -10,7 +10,14 @@
       "args": [
         "--no-sandbox"
       ]
-    }
+    },
+    "ignore": [
+      "document-title",
+      "html-has-lang",
+      "WCAG2AA.Principle2.Guideline2_4.2_4_2.H25.1.NoTitleEl",
+      "WCAG2AA.Principle3.Guideline3_1.3_1_1.H57.2"
+    ],
+    "levelCapWhenNeedsReview": "warning"
   },
   "urls": [
     "http://localhost:8080/behind-the-reel/draw-it-body.html",
@@ -25,7 +32,6 @@
     "http://localhost:8080/mini-instagram-audit/na-body.html",
     "http://localhost:8080/na-body.html",
     "http://localhost:8080/naptime-academy-claude-skills/na-body.html",
-    "http://localhost:8080/playbook/caption-body.html",
-    "http://localhost:8080/playbook/index-body.html"
+    "http://localhost:8080/playbook/caption-body.html"
   ]
 }

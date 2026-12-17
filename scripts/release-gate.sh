@@ -4,17 +4,29 @@
 # Logs go inside the .git folder, so they can never be committed or copied into a product zip.
 # --docs-links: check links in .md files only (repos where REPO-FIT.md says "Docs only").
 set -uo pipefail
-since=""; url=""; build=""; links_args=(--no-progress --offline)
+since=""; url=""; build=""; links_args=(--no-progress --offline --root-dir "$PWD")
 while [ $# -gt 0 ]; do case "$1" in --since) since="$2"; shift 2;; --url) url="$2"; shift 2;; --build) build="$2"; shift 2;; --docs-links) links_args+=(--extensions md); shift;; *) shift;; esac; done
 results=(); status=0
 logs="$(git rev-parse --absolute-git-dir)/release-gate"; mkdir -p "$logs"
 run() { local name="$1"; shift; if "$@" > "$logs/$name.log" 2>&1; then results+=("PASS $name"); else results+=("FAIL $name (see $logs/$name.log)"); status=1; fi; }
+# A build folder can hold folder or file names that are themselves private (update-feed codes). So this scan reports
+# only the rule and how many times it matched, on screen and in its log. Never a path.
+build_scan() {
+  local out="$logs/build-scan.json" rc; rm -f "$out"
+  gitleaks dir "${opts[@]}" --log-level error --max-archive-depth 3 -f json -r "$out" "$1" >/dev/null 2>&1; rc=$?
+  python3 -I -c 'import json,sys,collections
+try: found = json.load(open(sys.argv[1])) or []
+except Exception: found = []
+for rule, n in collections.Counter(x["RuleID"] for x in found).most_common(): print(f"{rule}: {n}")
+print(f"{len(found)} finding(s). Paths are left out on purpose: they can contain private codes.")' "$out"
+  rm -f "$out"; return $rc
+}
 skip() { results+=("NOT RUN $1 ($2)"); }
 if command -v gitleaks >/dev/null; then
   opts=(--redact --no-banner); [ -f .gitleaks.toml ] && opts+=(--config .gitleaks.toml)
   [ -n "$since" ] && run secrets-diff gitleaks git "${opts[@]}" --log-opts="$since..HEAD"
   run secrets-history gitleaks git "${opts[@]}" .
-  if [ -n "$build" ] && [ -d "$build" ]; then run secrets-build gitleaks dir "${opts[@]}" "$build"; fi
+  if [ -n "$build" ]; then if [ -d "$build" ]; then run secrets-build build_scan "$build"; else skip secrets-build "build folder not found"; fi; fi
 else skip secrets "gitleaks not installed"; fi
 if [ -f package.json ]; then
   if [ -f package-lock.json ]; then run npm-audit npm audit --audit-level=high; else skip npm-audit "no package-lock.json"; fi

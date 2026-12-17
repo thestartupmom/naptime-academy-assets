@@ -37,7 +37,7 @@ Every lesson follows all of these.
 6. **Real screenshots only.** Crop to what matters. Add one red box where it helps. Write a one-line caption. No stock photos, drawings, mockups, or filler.
 7. **No AI-slop tells.** No "Let's dive in." No "game-changer." No hype. No lists of ten options. No empty intros. Read every line against the list in "Scan for AI writing" below, and fix what matches.
 8. **Meg's voice.** Warm and plain, like a friend sitting next to you. Lead with hope. Never make her feel behind. No em dashes. Before you write, read the live Caption lesson and `voice-dna.md` in the content engine.
-9. **End with the finale** and "love, Meg".
+9. **End with the finale.** No personal sign-off after it.
 10. **English and Spanish,** with the switch at the top. Copy-box words stay in English. The Spanish meaning goes right under the box. Screen labels stay in English, with the meaning in parentheses.
 11. **Match the product exactly.** Every button name and phrase is the one on the screen. If you can't check something, mark it `CHECK AFTER BUILD` in an HTML comment and tell Meg.
 12. **Don't fold steps shut.** People scroll past them. Only the FAQ folds.
