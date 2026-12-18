@@ -7,6 +7,7 @@ Start here for anything new. The files one folder up (`na-kit.css`, the old guid
 | File | What it is |
 |---|---|
 | `lesson.css` | The one stylesheet. Every lesson links it. |
+| `panel.css` | Adds the icon list. Link it after `lesson.css` when a lesson uses one. |
 | `lesson-template.html` | A blank lesson with every piece, in order. |
 | `LESSON-KIT.md` | This guide. |
 
@@ -90,6 +91,7 @@ Read every line against this before you hand it over.
 | Step with no picture | `na-step na-step--plain`, `na-words` |
 | Copy box | `codebox` (`codebox--long` past 60 characters), `copybtn`, `codebox__gloss` |
 | Picture | `na-shot`, `na-shot__frame`, `na-pic` (`na-pic--tall` with a max-width so it's about 560px tall), `na-mark` |
+| Icon list, for the picture side when there's no screen to show or the words run long | `na-shot` > `na-shot__frame` > `na-panel` (needs `panel.css`). Small red `h4`, then `li` with an icon class or `red`, `yellow`, `green`; inside it `ico`, then `strong` and one short `p`. Example: the Ship Safe lesson |
 | Rows | `fixes` (text and copy box), `fixes fixes--qa` (question and answer). `said` on a title that quotes the screen |
 | Questions that fold | `na-faq` |
 | Ending | `finale`, `nexts` (`nexts--1` for one item), `ico` |

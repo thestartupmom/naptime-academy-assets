@@ -1,0 +1,24 @@
+/* Lesson kit v2, the icon list. A picture made of real words, so it reads on a phone and in Spanish.
+   Link it after lesson.css, by full commit. Guide: LESSON-KIT.md. Never change it once a live lesson is pinned. */
+body #na-root .na-panel{width:100%;padding:4px 24px;}
+body #na-root .na-panel h4{margin:0;padding:18px 0 2px;font-family:var(--display);font-weight:600;font-size:13px;line-height:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);}
+body #na-root .na-panel ul+h4{padding-top:20px;border-top:1px solid #d9d3c4;}
+body #na-root .na-panel ul{margin:0;padding:0;list-style:none;}
+body #na-root .na-panel li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;margin:0;padding:14px 0;}
+body #na-root .na-panel li+li{border-top:1px solid #e7e3d9;}
+body #na-root .na-panel strong{display:block;font-weight:600;font-size:17px;line-height:26px;color:var(--ink);}
+body #na-root .na-panel p{margin:0;font-size:16px;line-height:24px;color:var(--muted);}
+/* stoplight rows: class="red", "yellow" or "green" on the li */
+body #na-root .na-panel li:is(.red,.yellow,.green){padding:20px 0;}
+body #na-root .na-panel li:is(.red,.yellow,.green) strong{font-family:var(--display);font-size:15px;line-height:24px;letter-spacing:.1em;text-transform:uppercase;}
+body #na-root .na-panel li:is(.red,.yellow,.green) .ico{border:1px solid #1e1e1e;}
+body #na-root .na-panel li:is(.red,.yellow,.green) .ico::before{background:#fff;}
+body #na-root .na-panel .red{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");}
+body #na-root .na-panel .yellow{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v9M12 18.5v.5'/%3E%3C/svg%3E");}
+body #na-root .na-panel .green{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");}
+body #na-root .na-panel .red .ico{background:#bd1b1b;}
+body #na-root .na-panel .yellow .ico{background:#d9a21b;}
+body #na-root .na-panel .yellow .ico::before{background:#1e1e1e!important;}
+body #na-root .na-panel .green .ico{background:#395848;}
+/* a copy box under the words in a quick fix */
+body #na-root .fixes--qa>li>div>p+.codebox{margin-top:12px;}
