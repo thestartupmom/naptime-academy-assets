@@ -8,6 +8,7 @@ Start here for anything new. The files one folder up (`na-kit.css`, the old guid
 |---|---|
 | `lesson.css` | The one stylesheet. Every lesson links it. |
 | `panel.css` | Adds the icon list. Link it after `lesson.css` when a lesson uses one. |
+| `checks.css` | Adds `na-checks`, several icon lists side by side (three across, then two, then one), and 39 `k-` icons. Link it after `panel.css`. Example: "Everything Ship Safe checks" |
 | `lesson-template.html` | A blank lesson with every piece, in order. |
 | `LESSON-KIT.md` | This guide. |
 
